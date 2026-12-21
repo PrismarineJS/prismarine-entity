@@ -55,7 +55,7 @@ module.exports = (registryOrVersion) => {
 
     getCustomName () {
       const name = this.metadata[2]
-      if (name === undefined) {
+      if (name === undefined || name === null || name === false || name === '') {
         return null
       }
       return ChatMessage.fromNotch(name)
@@ -65,7 +65,13 @@ module.exports = (registryOrVersion) => {
       if (this.name !== 'item' && this.name !== 'Item' && this.name !== 'item_stack') {
         return null // not a dropped item
       }
-      return Item.fromNotch(this.metadata[registry.supportFeature('metadataIxOfItem')])
+      const keyIx = registry.entitiesByName?.item?.metadataKeys?.indexOf('item')
+      const ix = (keyIx !== undefined && keyIx >= 0) ? keyIx : registry.supportFeature('metadataIxOfItem')
+      const rawItem = this.metadata[ix]
+      if (rawItem == null) {
+        return null
+      }
+      return Item.fromNotch(rawItem)
     }
   }
 
