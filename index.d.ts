@@ -31,6 +31,7 @@ declare module 'prismarine-entity' {
         velocity: Vec3;
         yaw: number;
         pitch: number;
+        headYaw: number;
         height: number;
         width: number;
         onGround: boolean;

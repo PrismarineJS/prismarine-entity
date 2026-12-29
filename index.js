@@ -13,6 +13,7 @@ module.exports = (registryOrVersion) => {
       this.velocity = new Vec3(0, 0, 0)
       this.yaw = 0
       this.pitch = 0
+      this.headYaw = 0
       this.onGround = true
       this.height = 0
       this.width = 0
