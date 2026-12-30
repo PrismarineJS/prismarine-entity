@@ -29,7 +29,15 @@ Choices:
  * `mob`
  * `object`
  * `global` - lightning
- * `orb` - experience orb.
+ * `orb` - experience orb
+ * `projectile`
+ * `hostile`
+ * `ambient`
+ * `animal`
+ * `living`
+ * `passive`
+ * `water_creature`
+ * `UNKNOWN`
  * `other` - introduced with a recent Minecraft update and not yet recognized or used by a third-party mod
 
 #### entity.username
