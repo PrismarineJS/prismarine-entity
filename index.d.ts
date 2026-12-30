@@ -51,5 +51,5 @@ declare module 'prismarine-entity' {
         getDroppedItem(): Item | null;
     }
 
-    export type EntityType = 'player' | 'mob' | 'object' | 'global' | 'orb' | 'projectile'| 'hostile' | 'other';
+    export type EntityType = 'player' | 'mob' | 'object' | 'global' | 'orb' | 'projectile' | 'hostile' | 'ambient' | 'animal' | 'living' | 'passive' | 'water_creature' | 'UNKNOWN' | 'other';
 }
