@@ -21,6 +21,8 @@ Entities represent players, mobs, and objects.
 
 #### entity.id
 
+The numeric ID passed to `new Entity(id)`. It identifies an individual entity. Two cows in the same world have different `id` values but share the same `entityType`.
+
 #### entity.type
 
 Choices:
@@ -36,9 +38,13 @@ Choices:
 
 If the entity type is `player`, this field will be set.
 
+#### entity.player
+
+An optional reference to the player object associated with this entity. Check that the field is set before using it, even when `entity.type` is `player`.
+
 #### entity.mobType
 
-If the entity type is `mob`, this field will be set.
+Deprecated alias for `entity.displayName`. Reading or writing this field logs a warning.
 
 #### entity.displayName
 
@@ -46,7 +52,7 @@ Field set for mob and object. A long name in multiple words.
 
 #### entity.entityType
 
-Field set for mob and object. The numerical type of the entity (1,2,...)
+The numeric ID of the entity type in the registry for the current Minecraft version. Use `entity.name` for the short name (for example, `cow`).
 
 #### entity.kind
 
@@ -58,7 +64,7 @@ Field set for mob and object. A short name for the entity.
 
 #### entity.objectType
 
-If the entity type is `object`, this field will be set.
+Deprecated alias for `entity.displayName`. Reading or writing this field logs a warning.
 
 #### entity.count
 
@@ -67,7 +73,11 @@ get from collecting the orb.
 
 #### entity.position
 
+The position of the entity as a `Vec3`, initialized to `(0, 0, 0)`.
+
 #### entity.velocity
+
+The velocity of the entity as a `Vec3`, initialized to `(0, 0, 0)`.
 
 #### entity.yaw
 
